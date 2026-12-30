@@ -19,7 +19,7 @@
       await navigator.clipboard.writeText(location.href);
       copied.textContent = 'コピーしました';
     } catch {
-      copied.textContent = 'コピーできませんでした。ブラウザの住所の欄からコピーしてください';
+      copied.textContent = 'コピーできませんでした。ブラウザのアドレスバーからコピーしてください';
     }
   });
   addEventListener('hashchange', show);
