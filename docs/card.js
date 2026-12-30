@@ -1,0 +1,83 @@
+// 配布ページの動く部分。カードの絵は、アプリの描画で左右40度まで25段に傾けて描いたもの
+{
+  const LAST = 24;
+  const card = document.getElementById('card');
+  const slider = document.getElementById('tilt');
+  const hint = document.getElementById('hint');
+  const brush = card.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frames = [];
+  let shown = -1, position = 8, target = 8, isAuto = !calm, isVisible = true, start = null, heldAt = null;
+
+  const load = i => new Promise(done => {
+    const image = new Image();
+    image.onload = () => { frames[i] = image; done(); };
+    image.onerror = done;
+    image.src = `img/tilt/${String(i).padStart(2, '0')}.webp`;
+  });
+
+  /** 今の傾きの絵を出す。まだ届いていない絵は飛ばす。 */
+  const show = () => {
+    const i = Math.round(position);
+    card.style.transform = `rotateY(${(position / LAST - 0.5) * 36}deg)`;
+    if (i === shown || !frames[i]) return;
+    brush.clearRect(0, 0, card.width, card.height);
+    brush.drawImage(frames[i], 0, 0, card.width, card.height);
+    shown = i;
+  };
+
+  const step = now => {
+    if (isVisible) {
+      if (isAuto) {
+        start ??= now;
+        target = LAST / 2 - 0.42 * LAST * Math.cos((now - start) / 1500);
+      }
+      position += (target - position) * (calm ? 1 : 0.14);
+      if (isAuto) slider.value = position;
+      show();
+    }
+    requestAnimationFrame(step);
+  };
+
+  const tiltTo = value => {
+    isAuto = false;
+    target = Math.min(LAST, Math.max(0, value));
+  };
+
+  slider.addEventListener('input', () => tiltTo(Number(slider.value)));
+  const follow = event => {
+    const box = card.parentElement.getBoundingClientRect();
+    tiltTo((event.clientX - box.left) / box.width * LAST);
+    slider.value = target;
+  };
+  card.addEventListener('pointerdown', event => { card.setPointerCapture(event.pointerId); follow(event); });
+  card.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' || event.buttons) follow(event); });
+
+  // 端末を傾けたとき。初めに持っていた角度を真ん中にし、はっきり傾けるまでは自動の動きを続ける
+  addEventListener('deviceorientation', event => {
+    if (event.gamma === null) return;
+    heldAt ??= event.gamma;
+    const lean = event.gamma - heldAt;
+    if (isAuto && Math.abs(lean) < 8) return;
+    hint.textContent = 'スマートフォンを傾けると、カードも傾きます';
+    tiltTo(LAST / 2 + lean / 40 * LAST / 2);
+    slider.value = target;
+  });
+
+  new IntersectionObserver(entries => { isVisible = entries.at(-1).isIntersecting; }).observe(card);
+
+  const names = [
+    ['VORONOI', 'ステンドグラス'], ['PRISM_PYRAMID', 'プリズム'], ['SEIGAIHA', '青海波'], ['STAINED_GLASS', 'ステンドグラス・光'],
+    ['KINTSUGI', '金継ぎ'], ['RADIAL_GLOW', 'レインボー放射'], ['CRACKED_ICE', 'クラックアイス'], ['OPAL', 'オパール'],
+    ['UNDERWATER', '水底'], ['KALEIDOSCOPE', '万華鏡'], ['PALE_PRISM_ROSE', '淡・ローズ'], ['HEART_CUTE', 'キュートハート'],
+    ['AURORA_RAYS', 'うねる後光'], ['SHOOTING_STARS', '流れ星'],
+  ];
+  document.getElementById('patterns').innerHTML = names
+    .map(([id, name]) => `<li><img src="img/pattern/${id.toLowerCase()}.webp" width="300" height="419" alt="" loading="lazy">${name}</li>`)
+    .join('');
+
+  load(8).then(() => {
+    show();
+    Promise.all(Array.from({length: LAST + 1}, (_, i) => i).filter(i => i !== 8).map(load)).then(() => requestAnimationFrame(step));
+  });
+}

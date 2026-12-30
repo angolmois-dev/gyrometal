@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>スキンを受け取る - GyroMetal</title>
+<meta name="description" content="ホログラムカードのスキンを、GyroMetal で受け取ります。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="GyroMetal のスキンが届きました">
+<meta property="og:description" content="カードの模様や枠をまとめた設定です。Android アプリ GyroMetal で開くと、自分の写真に使えます。">
+<meta property="og:image" content="https://angolmois-dev.github.io/gyrometal/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="receive">
+<main>
+  <a href="./"><img src="img/wordmark.webp" alt="GyroMetal" width="640" height="374"></a>
+  <!-- 住所の「#」の後ろに設定があるかどうかで、どれか1つだけを出す -->
+  <section id="ready" hidden>
+    <h1>スキンが届きました</h1>
+    <p>スキンは、カードの模様や枠をまとめた設定です。GyroMetal で開くと、自分の写真に使えます。写真は入っていません。</p>
+    <p><a class="button" id="open" href="./">アプリで開く</a></p>
+    <h2>アプリが無いとき</h2>
+    <p>先にアプリを入れてから、QR コードかリンクをもう一度開いてください。</p>
+    <p><a class="button line" href="./#install">入れ方を見る</a></p>
+    <h2>ボタンを押しても開かないとき</h2>
+    <p>リンクをコピーして、アプリの「保存」タブの「スキンの取り込み」に貼り付けてください。</p>
+    <p><button class="button line" id="copy" type="button">リンクをコピー</button></p>
+    <p id="copied" role="status"></p>
+  </section>
+  <section id="broken">
+    <h1>リンクが途中で切れています</h1>
+    <p>スキンが入っていません。送ってくれた人に、もう一度 QR コードかリンクをもらってください。</p>
+    <p><a class="button line" href="./">GyroMetal について</a></p>
+  </section>
+</main>
+<script src="receive.js"></script>
+</body>
+</html>

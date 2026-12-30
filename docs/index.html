@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GyroMetal</title>
+<meta name="description" content="写真を、傾けると光るホログラムカードにする Android アプリ。">
+<!-- リンクを知っている人に配るので、検索には載せない -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="GyroMetal">
+<meta property="og:description" content="写真を、傾けると光るホログラムカードにする Android アプリ。">
+<meta property="og:image" content="https://angolmois-dev.github.io/gyrometal/img/share.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="words">
+    <h1><img src="img/wordmark.webp" alt="GyroMetal" width="640" height="374"></h1>
+    <p class="lead">写真を、傾けると光る<br>ホログラムカードにする<br>Android アプリです。</p>
+    <p class="get"><span class="button off">ダウンロードは準備中です</span></p>
+    <p class="small">無料の試作版。Android 15 以上で動きます。<br><a href="#install">入れ方</a>、<a href="#privacy">プライバシー</a>、<a href="terms.html">利用規約</a></p>
+  </div>
+  <div class="stage">
+    <canvas id="card" width="480" height="671" role="img" aria-label="折り鶴のカード。傾けると、折り鶴が透けて後ろの虹色の模様が見える"></canvas>
+    <label for="tilt" id="hint">カードをなぞると傾きます</label>
+    <input id="tilt" type="range" min="0" max="24" step="0.1" value="8" aria-label="カードの傾き">
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>模様は42種類</h2>
+    <p>どれも、傾きや時間に合わせて光り方が変わります。細かさや強さは自分で調整できます。</p>
+    <ul class="strip" id="patterns" tabindex="0" aria-label="模様の例"></ul>
+  </section>
+
+  <section>
+    <h2>できること</h2>
+    <dl class="can">
+      <div><dt>被写体を切り抜く</dt><dd>人や物だけを残し、後ろを模様か別の画像にします。</dd></div>
+      <div><dt>光学迷彩</dt><dd>傾けると被写体が透け、後ろの模様や景色が見えます。上のカードがその例です。</dd></div>
+      <div><dt>枠と文字</dt><dd>枠は7種類。カードの名前と、自分の署名を入れられます。</dd></div>
+      <div><dt>全画面で眺める</dt><dd>カードだけを画面いっぱいに出します。横向きにもできます。</dd></div>
+      <div><dt>保存と共有</dt><dd>画像か動画にして、端末に保存したり、ほかのアプリへ送ったりできます。</dd></div>
+      <div><dt>ライブ壁紙</dt><dd>作ったカードを、傾きで光る壁紙にします。</dd></div>
+      <div><dt>スキンを QR コードで渡す</dt><dd>模様や枠の設定をまとめた「スキン」を、友だちに渡せます。写真は入りません。</dd></div>
+    </dl>
+  </section>
+
+  <section class="light" id="install">
+    <h2>入れ方</h2>
+    <p>Google Play には載せていないので、このページから直接入れます。</p>
+    <ol>
+      <li><b>「ダウンロード」を押す</b>Android のスマートフォンのブラウザで、このページを開いて押します。ファイルについての警告が出たら、内容を読んで、続けるか決めてください。</li>
+      <li><b>ダウンロードしたファイルを開く</b>ブラウザの通知か、「Files」などのファイル管理アプリから開きます。</li>
+      <li><b>ブラウザからのインストールを許可する</b>初めてのときだけ、設定の画面へ案内されます。「この提供元のアプリを許可」を入れて戻ります。入れ終わったら、切に戻してかまいません。</li>
+      <li><b>「インストール」を押す</b>終わったら GyroMetal を開きます。利用規約を最後まで読み、同意すると使い始められます。</li>
+    </ol>
+    <h3>警告が出る理由</h3>
+    <p>Android は、Google Play を通さずに入れるアプリすべてに確認を出します。GyroMetal も Google の審査を受けていません。このページ以外で配られている GyroMetal は入れないでください。</p>
+  </section>
+
+  <section>
+    <h2>更新のしかた</h2>
+    <p>新しい版が出ると、アプリのメニューに表示されます。押すと変更点を確認でき、そのまま入れられます。作ったカードと設定は残ります。</p>
+    <p>アプリを消してから入れ直すと、カードと設定は消えます。更新するときは、消さずに上から入れてください。</p>
+  </section>
+
+  <section>
+    <h2>困ったとき</h2>
+    <details><summary>インストールできない</summary><p>Android 15 以上かを確かめてください。「設定」の「デバイス情報」に書いてあります。すでに入っている場合は、同じか古い版は入りません。</p></details>
+    <details><summary>切り抜きが始まらない</summary><p>切り抜きには Google Play 開発者サービスが要ります。初めて使うときは部品を取りに行くので、通信できる場所で試してください。</p></details>
+    <details><summary>傾けても光が動かない</summary><p>傾きのセンサーが無い端末では動きません。全画面の「ゆらゆら」か「回転」を使うと、傾けなくても光ります。</p></details>
+    <details><summary>解決しない</summary><p>端末の機種、Android の版、アプリの版(「このアプリについて」に表示)を書いて、<a href="mailto:gyrometal@angolmois.dev">gyrometal@angolmois.dev</a> へ送ってください。</p></details>
+  </section>
+
+  <section id="privacy">
+    <h2>プライバシー</h2>
+    <p>選んだ写真と作ったカードは、端末の中で処理します。作者のサーバーへ送ることはありません。自分で共有したときだけ、選んだ相手へ送られます。</p>
+    <p>次の通信には、写真とカードは含まれません。</p>
+    <ul class="plain">
+      <li><b>Google へ</b>切り抜きに使う Google の部品(ML Kit)が、端末の種類や処理時間などの統計を送ります。</li>
+      <li><b>GitHub へ</b>新しい版があるかを確かめるために、アプリが配布元のファイルを読みに行きます。このページも GitHub に置いています。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>使う前に</h2>
+    <p><strong>他人の作品や写真を、権利者の許可なく使用しないでください。</strong>カードを公開する前に、元の画像でそれが許されているかを確かめてください。</p>
+    <p>強い色と光の動きがあります。体調に異変を感じたら、すぐに使うのをやめてください。</p>
+    <p><a class="button line" href="terms.html">利用規約の全文を読む</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>GyroMetal　問い合わせ: <a href="mailto:gyrometal@angolmois.dev">gyrometal@angolmois.dev</a></p>
+  <p>Android は Google LLC の商標です。</p>
+</footer>
+<script src="card.js"></script>
+</body>
+</html>
