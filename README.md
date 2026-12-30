@@ -4,7 +4,7 @@
 
 写真を、傾けると光るホログラムカードにする Android アプリです。無料の試作版です。
 
-**ダウンロードは準備中です。** 始まったら、ここに載せます。
+**[GyroMetal 0.1.230 をダウンロード](https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.230/GyroMetal-0.1.230.apk)**(約14MB)
 
 カードを動かして見られる紹介ページ: <https://angolmois-dev.github.io/gyrometal/>
 
@@ -49,7 +49,7 @@ Android は、Google Play を通さずに入れるアプリすべてに確認を
 - **切り抜きが始まらない:** Google Play 開発者サービスが要ります。初めて使うときは部品を取りに行くので、通信できる場所で試してください
 - **傾けても光が動かない:** 傾きのセンサーが無い端末では動きません。全画面の「ゆらゆら」か「回転」を使ってください
 
-解決しないときは、端末の機種、Android の版、アプリの版(「このアプリについて」に表示)を書いて、gyrometal@angolmois.dev へ送ってください。
+解決しないときは、[問い合わせのページ](https://angolmois-dev.github.io/gyrometal/contact.html)から送ってください。
 
 ## プライバシー
 

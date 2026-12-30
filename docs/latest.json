@@ -1,0 +1,10 @@
+{
+  "versionCode": 230,
+  "versionName": "0.1.230",
+  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.230/GyroMetal-0.1.230.apk",
+  "size": 13571806,
+  "sha256": "9ab66a0f2beadac40fad213d9430cbc759513f36badf86b72bf702028e9c7db0",
+  "changes": [
+    "最初の試作版"
+  ]
+}
