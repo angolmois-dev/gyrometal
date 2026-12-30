@@ -7,7 +7,7 @@
   const brush = card.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const frames = [];
-  let shown = -1, position = 8, target = 8, isAuto = !calm, isVisible = true, start = null, heldAt = null;
+  let shown = -1, position = 8, target = 8, isAuto = !calm, isVisible = true, start = null, hasSensor = false;
 
   const load = i => new Promise(done => {
     const image = new Image();
@@ -19,7 +19,7 @@
   /** 今の傾きの絵を出す。まだ届いていない絵は飛ばす。 */
   const show = () => {
     const i = Math.round(position);
-    card.style.transform = `rotateY(${(position / LAST - 0.5) * 36}deg)`;
+    card.style.transform = `rotateY(${(0.5 - position / LAST) * 36}deg)`;
     if (i === shown || !frames[i]) return;
     brush.clearRect(0, 0, card.width, card.height);
     brush.drawImage(frames[i], 0, 0, card.width, card.height);
@@ -53,16 +53,23 @@
   card.addEventListener('pointerdown', event => { card.setPointerCapture(event.pointerId); follow(event); });
   card.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' || event.buttons) follow(event); });
 
-  // 端末を傾けたとき。初めに持っていた角度を真ん中にし、はっきり傾けるまでは自動の動きを続ける
+  // 端末を傾けたとき。横への傾きは、アプリの LightDirection.sideways と同じ式で出す。右の端が上がる向きが正
   addEventListener('deviceorientation', event => {
-    if (event.gamma === null) return;
-    heldAt ??= event.gamma;
-    const lean = event.gamma - heldAt;
-    if (isAuto && Math.abs(lean) < 8) return;
-    hint.textContent = 'スマートフォンを傾けると、カードも傾きます';
-    tiltTo(LAST / 2 + lean / 40 * LAST / 2);
+    if (event.gamma === null || event.beta === null) return;
+    const [pitch, roll] = [event.beta, event.gamma].map(degrees => degrees * Math.PI / 180);
+    const flatness = Math.abs(Math.cos(pitch));
+    const sideways = -Math.sin(roll) * Math.cos(pitch) / Math.max(flatness, 0.35);
+    if (!hasSensor) hint.textContent = 'スマートフォンを傾けると、カードも傾きます';
+    hasSensor = true;
+    tiltTo(LAST / 2 + Math.asin(sideways) * 180 / Math.PI / 40 * LAST / 2);
     slider.value = target;
   });
+  // 初めの設定で傾きのセンサーを止めているブラウザがある
+  if (/Android/.test(navigator.userAgent)) {
+    setTimeout(() => {
+      if (!hasSensor) hint.textContent = 'このブラウザからは傾きを読めないので、カードをなぞって傾けてください';
+    }, 2500);
+  }
 
   new IntersectionObserver(entries => { isVisible = entries.at(-1).isIntersecting; }).observe(card);
 
