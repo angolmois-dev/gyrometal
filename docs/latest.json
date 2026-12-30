@@ -1,11 +1,12 @@
 {
-  "versionCode": 244,
-  "versionName": "0.1.244",
-  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.244/GyroMetal-0.1.244.apk",
-  "size": 13572838,
-  "sha256": "d1e1ba97d2df01db734bc5ba078dbc5957f529fd1e51050403bc904ea3e076e6",
+  "versionCode": 255,
+  "versionName": "0.1.255",
+  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.255/GyroMetal-0.1.255.apk",
+  "size": 13575970,
+  "sha256": "48780279d7137057b8dc7730006f9635acc3804783060e0a8cb35fa5aac78018",
   "changes": [
-    "「後ろ」のタブに「写真と一緒に動かす」を足した。後ろの画像が、写真と同じ位置・大きさ・角度で重なる",
-    "模様「コスモ」と光学迷彩に、特定の被写体の模様を組み合わせると、アプリが終了することがあったのを直した"
+    "「切り抜き」に「写真全体」を足した。切り抜かずに、2枚の写真を傾けて切り替えられる。細い物でも、2枚目が歪まない",
+    "後ろの画像だけを、指で動かしたり、拡大したり、回したりできるようにした。「後ろ」のタブで「写真と一緒に動かす」を切ると使える",
+    "文字の色の「色相」「鮮やかさ」「明るさ」を動かすと、先に動かした値が元に戻ることがあったのを直した"
   ]
 }
