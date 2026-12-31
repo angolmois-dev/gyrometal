@@ -1,10 +1,13 @@
 {
-  "versionCode": 276,
-  "versionName": "0.1.276",
-  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.276/GyroMetal-0.1.276.apk",
-  "size": 13626478,
-  "sha256": "6fa3d0b03454a75f7ca26e00dc538e7a1e771f15ab07edc3fad19efc17070aaf",
+  "versionCode": 295,
+  "versionName": "0.1.295",
+  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.295/GyroMetal-0.1.295.apk",
+  "size": 13645233,
+  "sha256": "246232dc3b7e1bf48f544913d47085f3ea1b7ca5b03abaa930b3605c27c01b33",
   "changes": [
-    "スマホの中にある QR コードの画像から、スキンを受け取れるようにした。「保存」のタブの「スキンの取り込み」で「QR の画像を選ぶ」を押す"
+    "模様を3つ足した。「浮かぶ図柄」は星が手前に、点が奥に浮いて見える。「玉虫色」は傾けると色が緑・青・紫・赤銅へ移る。「彫り箔」は髪や服の流れに沿って溝を彫り、傾けると光が走る",
+    "光学迷彩の切り替わる形に「縦縞」を足した。「切り抜き」の「写真全体」と合わせると、見る角度で絵が変わるカードのように、2枚の写真が切り替わる",
+    "光学迷彩に「歪み」を足した。0にすると、切り抜いた被写体が透けたときも、後ろの画像がそのままの形で見える",
+    "模様を初めて選んだときに、画面が止まる時間を短くした"
   ]
 }
