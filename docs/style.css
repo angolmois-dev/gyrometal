@@ -30,6 +30,17 @@ p{margin:0 0 14px}
 .strip{display:flex;gap:14px;margin:24px calc(50% - 50vw) 0;padding:0 max(20px,calc(50vw - 520px)) 14px;overflow-x:auto;list-style:none;scroll-snap-type:x proximity;scroll-padding-inline:20px}
 .strip li{flex:none;width:150px;scroll-snap-align:start;font-size:14px;color:var(--soft)}
 .strip img{display:block;border-radius:7px;margin-bottom:6px}
+.random{display:grid;grid-template-columns:1fr minmax(0,300px);gap:24px 64px;align-items:center}
+.random .button{border:0;font:inherit;font-weight:700;cursor:pointer}
+.random .small{margin-bottom:6px}
+.random .small.rare{color:var(--ink);font-weight:700}
+.pick{position:relative;overflow:hidden;border-radius:13px}
+.pick img{display:block;width:100%}
+/* アプリの SweepView と同じ色と向きの光 */
+.pick i{position:absolute;inset:0;opacity:0;background:linear-gradient(115deg,#b8d8ff00 36%,#b8d8ff38 43%,#ffffffb8 50%,#ffd0e838 57%,#ffd0e800 64%) 0 0/300% 100%}
+.pick.usual i{animation:sweep .5s linear}
+.pick.rare i{background-image:linear-gradient(115deg,#ff4d8d00 33%,#ff4d8dc0 38%,#ffb340d0 43%,#fff6a0e0 48%,#4dffb8d0 53%,#4db8ffd0 58%,#b56bffc0 63%,#b56bff00 68%);animation:sweep .9s linear}
+@keyframes sweep{0%{opacity:1;background-position:100% 0}100%{opacity:1;background-position:0 0}}
 .can{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 48px;margin:22px 0 0}
 dt{font-weight:700;font-size:18px}
 dd{margin:0;color:var(--soft)}
@@ -59,6 +70,8 @@ footer p{margin:0}
   .lead{order:2;margin:4px 0 0;font-size:22px;text-align:center}
   .get{order:3;margin:0}.button{display:flex;justify-content:center}
   .small{order:4;text-align:center}
+  .random{grid-template-columns:1fr}.random .small{text-align:left}
+  .pick{width:min(64vw,260px);margin:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 

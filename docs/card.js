@@ -84,6 +84,54 @@
     .map(([id, name]) => `<li><img src="img/pattern/${id.toLowerCase()}.webp" width="300" height="419" alt="" loading="lazy">${name}</li>`)
     .join('');
 
+  // 「おまかせ」の見本。絵は、アプリの抽選が選んだ見た目を、アプリの描画で描いたもの。u は普段、r は激レア
+  const usual = ['u1', 'u12', 'u34', 'u28', 'u8', 'u40', 'u4', 'u16', 'u36', 'u30', 'u48', 'u24'];
+  const rare = ['r10', 'r6', 'r7'];
+  const RARE_EVERY = 6;
+  const pick = document.getElementById('pick');
+  const result = document.getElementById('result');
+  const drawn = i => {
+    const isRare = i % RARE_EVERY === RARE_EVERY - 1;
+    const rares = Math.floor((i + 1) / RARE_EVERY);
+    const name = isRare ? rare[(rares - 1) % rare.length] : usual[(i - rares) % usual.length];
+    return {isRare, src: `img/random/${name}.webp`};
+  };
+  let presses = 0, isBusy = false;
+  const prepare = () => {
+    const image = new Image();
+    image.src = drawn(presses).src;
+    return image;
+  };
+  let next = null;
+  // 近くまで読み進めてから、次の1枚を取りに行く
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.at(-1).isIntersecting) return;
+    next ??= prepare();
+    observer.disconnect();
+  }, {rootMargin: '300px'}).observe(pick);
+  document.getElementById('random').addEventListener('click', async () => {
+    if (isBusy) return;
+    isBusy = true;
+    const {isRare, src} = drawn(presses);
+    try {
+      await (next ?? prepare()).decode();
+      pick.firstElementChild.src = src;
+      presses++;
+      result.textContent = isRare ? '激レアが出ました' : '選び直しました。もう一度押すと、また変わります。';
+      result.classList.toggle('rare', isRare);
+      if (!calm) {
+        pick.className = `pick ${isRare ? 'rare' : 'usual'}`;
+        await Promise.all(pick.lastElementChild.getAnimations().map(light => light.finished));
+        pick.className = 'pick';
+      }
+    } catch {
+      result.textContent = '見本の絵を読み込めませんでした。もう一度押してください。';
+    } finally {
+      next = prepare();
+      isBusy = false;
+    }
+  });
+
   load(8).then(() => {
     show();
     Promise.all(Array.from({length: LAST + 1}, (_, i) => i).filter(i => i !== 8).map(load)).then(() => requestAnimationFrame(step));
