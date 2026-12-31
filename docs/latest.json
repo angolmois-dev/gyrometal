@@ -1,10 +1,10 @@
 {
-  "versionCode": 269,
-  "versionName": "0.1.269",
-  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.269/GyroMetal-0.1.269.apk",
-  "size": 13575970,
-  "sha256": "a5bb2b260a463f798b16b54882d0376fa4e455804b67c0c6a7e6978869f5b5c0",
+  "versionCode": 276,
+  "versionName": "0.1.276",
+  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.276/GyroMetal-0.1.276.apk",
+  "size": 13626478,
+  "sha256": "6fa3d0b03454a75f7ca26e00dc538e7a1e771f15ab07edc3fad19efc17070aaf",
   "changes": [
-    "壊れたスキンのリンクや QR コードを開くと、アプリが終了することがあったのを直した。読めないときは、そう知らせる"
+    "スマホの中にある QR コードの画像から、スキンを受け取れるようにした。「保存」のタブの「スキンの取り込み」で「QR の画像を選ぶ」を押す"
   ]
 }
