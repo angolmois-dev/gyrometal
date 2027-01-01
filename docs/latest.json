@@ -1,11 +1,10 @@
 {
-  "versionCode": 340,
-  "versionName": "0.1.340",
-  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.340/GyroMetal-0.1.340.apk",
-  "size": 13770571,
-  "sha256": "a291dcb2a99ebf7dbbfcac12d1e90ced081a793c36098302ebe6df4d38c8808b",
+  "versionCode": 345,
+  "versionName": "0.1.345",
+  "apk": "https://github.com/angolmois-dev/gyrometal/releases/download/v0.1.345/GyroMetal-0.1.345.apk",
+  "size": 13771535,
+  "sha256": "b3af0fcf68ba19f1ce6beebc7a021576a1bb092beb2a7d2da2c0f418cbcccd95",
   "changes": [
-    "模様「くもりガラス」を足した。湯気でくもったガラス越しに写真を見せ、ガラスに触れている所だけがくっきり見える。触れる所は傾けると移り、離れた所はゆっくりくもる。水滴は、途中の粒を吸いながら流れ落ちる。「切り抜き」を「抜かない」にすると、写真全体がガラスの向こうになる",
-    "「おまかせ」で、気に入った模様を固定できるようにした。「模様を固定」を押しておくと、模様はそのままで、細かさや位置などの値だけを引き直す。「効果」のタブでは、光学迷彩の入り切りも固定できる"
+    "カードの画像に、スキンの QR コードを付けられるようにした。「画像にQRを付ける」を入れて「画像」を保存か共有すると、左にカード、右に QR コードを並べた横長の画像になる。見た人は、QR コードから同じスキンを使える"
   ]
 }
