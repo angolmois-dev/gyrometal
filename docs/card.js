@@ -74,7 +74,7 @@
   new IntersectionObserver(entries => { isVisible = entries.at(-1).isIntersecting; }).observe(card);
 
   const names = [
-    ['FOGGY_GLASS', 'くもりガラス'],
+    ['AURA', 'オーラ'], ['LUMINOUS', '蓄光'], ['FOGGY_GLASS', 'くもりガラス'],
     ['NEON_LINE', 'ネオンの線'], ['LINE_FOIL_GOLD', '線の箔・金'], ['LINE_FOIL_RAINBOW', '線の箔・虹'],
     ['ENGRAVED_FOIL', '彫り箔'], ['IRIDESCENT', '玉虫色'], ['FLOATING_FIGURES', '浮かぶ図柄'],
     ['VORONOI', 'ステンドグラス'], ['PRISM_PYRAMID', 'プリズム'], ['SEIGAIHA', '青海波'], ['STAINED_GLASS', 'ステンドグラス・光'],
